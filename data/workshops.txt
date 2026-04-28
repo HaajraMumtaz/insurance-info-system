@@ -1,0 +1,2 @@
+W001,Ali Motors,Shop 12 Gulberg Lahore,0300-9999999,1
+W002,Karachi Auto Works,Plot 5 SITE Karachi,0321-8888888,1

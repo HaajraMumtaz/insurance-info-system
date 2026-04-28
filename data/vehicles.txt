@@ -1,0 +1,2 @@
+V001,C001,Toyota,Corolla,2020,LHR-1234,Car
+V002,C002,Honda,CD70,2021,KHI-5678,Motorcycle

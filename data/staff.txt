@@ -1,0 +1,3 @@
+S001,Ali Khan,0300-1234567,ali@insurance.com,Manager,manager123,2024-01-01
+S002,Sara Ahmed,0301-2345678,sara@insurance.com,Salesman,salesman123,2024-01-01
+S003,Umar Farooq,0302-3456789,umar@insurance.com,Surveyor,surveyor123,2024-01-01
