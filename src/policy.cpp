@@ -1,4 +1,4 @@
-#include "../include/Policy.h"
+#include "Policy.h"
 #include <sstream>
 #include <iostream>
 #include <iomanip>

@@ -2,10 +2,10 @@
 #include <string>
 #include <limits>
 
-#include "include/InsuranceService.h"
-#include "include/FileManager.h"
-#include "include/Utils.h"
-
+#include "InsuranceService.h"
+#include "FileManager.h"
+#include "Utils.h"
+#include "services/IdGenerator.h"
 using namespace std;
 
 
@@ -118,7 +118,11 @@ void managerMenu(InsuranceService& service, const Staff& loggedIn) {
         case 1:
             showHeader("ALL CUSTOMERS");
             for (const auto& c : service.getAllCustomers())
+               { 
                 c.display();
+                cout<<"-------"<<endl;
+               }
+
             pressEnter();
             break;
 
@@ -130,7 +134,11 @@ void managerMenu(InsuranceService& service, const Staff& loggedIn) {
             if (claims.empty())
                 cout << "No claims found for this customer.\n";
             else
-                for (const auto& c : claims) c.display();
+                for (const auto& c : claims) 
+                { 
+                    c.display();
+                    cout<<"------------"<<endl;
+                }
             pressEnter();
             break;
         }
@@ -210,86 +218,25 @@ void salesmanMenu(InsuranceService& service, const Staff& loggedIn) {
     do {
         clearScreen();
         cout << "=== SALESMAN DASHBOARD (" << loggedIn.name << ") ===\n";
-        cout << "1 | Add Customer\n";
-        cout << "2 | Add Vehicle\n";
-        cout << "3 | Create Policy\n";
+        cout << "1 | View Policies\n";
         cout << "0 | Logout\n";
         cout << "-----------------------------------\n";
         cout << "Selection: ";
         choice = getValidatedChoice();
 
         switch (choice) {
+
         case 1: {
-            showHeader("ADD NEW CUSTOMER");
-            string id, name, phone, email, address, jdate;
-            cout << "Customer ID : "; getline(cin, id);
-            cout << "Name        : "; getline(cin, name);
-            cout << "Phone       : "; getline(cin, phone);
-            while (true) {
-                cout << "Email       : "; getline(cin, email);
-                if (isValidEmail(email)) break;
-                cout << "[!] Invalid email. Must contain '@' and '.'\n";
-            }
-            cout << "Address     : "; getline(cin, address);
-            cout << "Join Date   : "; getline(cin, jdate);
-            Customer c(id, name, phone, email, address, jdate);
-            service.addCustomer(c);
-            cout << "\nSuccess: Customer added.\n";
-            pressEnter();
-            break;
-        }
-
-        case 2: {
-            showHeader("ADD NEW VEHICLE");
-            string id, ownerId, make, model, yearStr, plate, vType;
-            cout << "Vehicle ID  : "; getline(cin, id);
-            cout << "Owner ID    : "; getline(cin, ownerId);
-            if (!service.customerExists(ownerId)) {
-                cout << "[!] Customer not registered. Cannot register vehicle.\n";
-                pressEnter(); break;
-            }
-            cout << "Make        : "; getline(cin, make);
-            cout << "Model       : "; getline(cin, model);
-            cout << "Year        : "; getline(cin, yearStr);
-            cout << "Plate No.   : "; getline(cin, plate);
-            cout << "Type (Car/Motorcycle/Truck): "; getline(cin, vType);
-            try {
-                Vehicle v(id, ownerId, make, model, stoi(yearStr), plate, vType);
-                service.addVehicle(v);
-                cout << "\nSuccess: Vehicle added.\n";
-            }
-            catch (...) {
-                cout << "\n[!] Invalid year.\n";
-            }
-            pressEnter();
-            break;
-        }
-
-        case 3: {
-            showHeader("CREATE POLICY");
-            string pid, cid, vid, start, end, pType;
-            double coverage;
-            cout << "Policy ID   : "; getline(cin, pid);
-            cout << "Customer ID : "; getline(cin, cid);
-            if (!service.customerExists(cid)) {
-                cout << "[!] Customer not found.\n"; pressEnter(); break;
-            }
-            cout << "Vehicle ID  : "; getline(cin, vid);
-            if (!service.vehicleExists(vid)) {
-                cout << "[!] Vehicle not found.\n"; pressEnter(); break;
-            }
-            cout << "Policy Type (Comprehensive/Third-Party): "; getline(cin, pType);
-            cout << "Coverage Amount (PKR): "; cin >> coverage;
-            cin.ignore(numeric_limits<streamsize>::max(), '\n');
-            cout << "Start Date  : "; getline(cin, start);
-            cout << "End Date    : "; getline(cin, end);
-            Vehicle v = service.getVehicle(vid);
-            double premium = service.calculatePremium(coverage, pType, v.vehicleType);
-            cout << "\nCalculated Premium: PKR " << premium << "\n";
-            Policy p(pid, cid, vid, start, end, premium, coverage, pType);
-            service.createPolicy(p);
-            cout << "Success: Policy created.\n";
-            pressEnter();
+            showHeader("ALL COMPANY POLICIES");
+            cout << "1. All employees must enroll in insurance within 30 days of joining." << endl;
+            cout << "2. Health insurance covers employee, spouse, and up to 2 children." << endl;
+            cout << "3. Premiums are deducted monthly from salary." << endl;
+            cout << "4. Claims must be submitted within 15 days of treatment." << endl;
+            cout << "5. Pre-existing conditions are covered after 1 year of employment." << endl;
+            cout << "6. Policy renewal is automatic unless opted out." << endl;
+            cout << "7. Fraudulent claims will result in policy termination." << endl;
+            cout << "========================================" << endl;
+          
             break;
         }
 
@@ -323,7 +270,10 @@ void surveyorMenu(InsuranceService& service, const Staff& loggedIn) {
         case 1:
             showHeader("PENDING CLAIMS");
             for (const auto& c : service.getPendingClaims())
-                c.display();
+            {
+                            c.display();
+                            cout<<"--------------------"<<endl;
+            }
             pressEnter();
             break;
 
@@ -331,7 +281,6 @@ void surveyorMenu(InsuranceService& service, const Staff& loggedIn) {
             showHeader("SUBMIT INSPECTION REPORT");
             string iid, claimId, date, report, workshopId, rec;
             double cost;
-            cout << "Inspection ID  : "; getline(cin, iid);
             cout << "Claim ID       : "; getline(cin, claimId);
             if (service.inspectionExists(claimId)) {
                 cout << "[!] Inspection already submitted for this claim.\n";
@@ -347,6 +296,8 @@ void surveyorMenu(InsuranceService& service, const Staff& loggedIn) {
                 pressEnter(); break;
             }
             cout << "Recommendation : "; getline(cin, rec);
+            iid=IdGenerator::nextInspectionId();
+            cout<<"/nYour inspection id is:"<<iid;
             Inspection ins(iid, claimId, loggedIn.staffId, date, report, cost, workshopId, rec);
             service.submitInspection(ins);
             cout << "\nSuccess: Inspection submitted.\n";
@@ -383,7 +334,6 @@ void customerPortal(InsuranceService& service) {
         // NEW CUSTOMER REGISTRATION
         showHeader("NEW CUSTOMER REGISTRATION");
         string id, name, phone, email, address;
-        cout << "Customer ID : "; getline(cin, id);
         cout << "Name        : "; getline(cin, name);
         cout << "Phone       : "; getline(cin, phone);
         while (true) {
@@ -393,6 +343,7 @@ void customerPortal(InsuranceService& service) {
         }
         cout << "Address     : "; getline(cin, address);
         string jdate = Utils::today();
+        id=IdGenerator::nextCustomerId();
         Customer c(id, name, phone, email, address, jdate);
         service.addCustomer(c);
         cout << "\nSuccess: Welcome! Your Customer ID is " << id << ". Join Date: " << jdate << "\n";
@@ -430,13 +381,13 @@ void customerPortal(InsuranceService& service) {
             case 1: {
                 showHeader("REGISTER VEHICLE");
                 string id, make, model, yearStr, plate, vType;
-                cout << "Vehicle ID  : "; getline(cin, id);
                 cout << "Make        : "; getline(cin, make);
                 cout << "Model       : "; getline(cin, model);
                 cout << "Year        : "; getline(cin, yearStr);
                 cout << "Plate No.   : "; getline(cin, plate);
                 cout << "Type (Car/Motorcycle/Truck): "; getline(cin, vType);
                 try {
+                    id=IdGenerator::nextVehicleId();
                     Vehicle v(id, cid, make, model, stoi(yearStr), plate, vType);
                     service.addVehicle(v);
                     cout << "\nSuccess: Vehicle registered.\n";
@@ -452,15 +403,30 @@ void customerPortal(InsuranceService& service) {
                 showHeader("FILE CLAIM");
                 string claimId, policyId, desc, date;
                 double amount;
-                cout << "Claim ID    : "; getline(cin, claimId);
                 cout << "Policy ID   : "; getline(cin, policyId);
                 if (!service.policyExists(policyId)) {
                     cout << "[!] Policy not found.\n"; pressEnter(); break;
                 }
                 cout << "Description : "; getline(cin, desc);
-                cout << "Claim Amount: "; cin >> amount;
-                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                cout << "Claim Amount: "; 
+                while (true) {//only integers allowed
+                //rejects garbage input safely
+                //prevents crash / infinite loop bugs
+
+                    if (cin >> amount && amount > 0) {
+                        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
+                        break;
+                    }
+
+                    cout << "[!] Invalid amount. Enter a positive integer.\n";
+                    cin.clear();
+                    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                }
+                                
+                
                 date = Utils::today();
+                claimId=IdGenerator::nextClaimId();
                 Claim cl(claimId, policyId, cid, desc, date, amount);
                 service.fileClaim(cl);
                 cout << "\nSuccess: Claim filed on " << date << ".\n";
@@ -473,7 +439,11 @@ void customerPortal(InsuranceService& service) {
                 if (claims.empty())
                     cout << "No claims found.\n";
                 else
-                    for (const auto& cl : claims) cl.display();
+                    for (const auto& cl : claims) 
+                    {
+                        cl.display();
+                        cout<<"----------------"<<endl;
+                    }
                 pressEnter();
                 break;
             }

@@ -1,4 +1,4 @@
-#include "../include/Inspection.h"
+#include "Inspection.h"
 #include <sstream>
 #include <iostream>
 #include <iomanip>

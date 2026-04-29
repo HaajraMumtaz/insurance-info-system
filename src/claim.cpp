@@ -1,4 +1,4 @@
-#include "../include/Claim.h"
+#include "Claim.h"
 #include <sstream>
 #include <iostream>
 #include <iomanip>

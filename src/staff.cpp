@@ -1,4 +1,4 @@
-#include "../include/Staff.h"
+#include "Staff.h"
 #include <sstream>
 #include <iostream>
 

@@ -18,13 +18,13 @@
 // ─────────────────────────────
 // File paths (safe inline constants)
 // ─────────────────────────────
-static const std::string FILE_CUSTOMERS   = "D:\\haajra\\SDA\\sda_files\\data\\customers.txt";
-static const std::string FILE_VEHICLES    = "D:\\haajra\\SDA\\sda_files\\data\\vehicles.txt";
-static const std::string FILE_POLICIES    = "D:\\haajra\\SDA\\sda_files\\data\\policies.txt";
-static const std::string FILE_CLAIMS      = "D:\\haajra\\SDA\\sda_files\\data\\claims.txt";
-static const std::string FILE_INSPECTIONS = "D:\\haajra\\SDA\\sda_files\\data\\inspections.txt";
-static const std::string FILE_WORKSHOPS   = "D:\\haajra\\SDA\\sda_files\\data\\\\workshops.txt";
-static const std::string FILE_STAFF       = "D:\\haajra\\SDA\\sda_files\\data\\\\staff.txt";
+static const std::string FILE_CUSTOMERS   = "data/customers.txt";
+static const std::string FILE_VEHICLES    = "data/vehicles.txt";
+static const std::string FILE_POLICIES    = "data/policies.txt";
+static const std::string FILE_CLAIMS      = "data/claims.txt";
+static const std::string FILE_INSPECTIONS = "data/inspections.txt";
+static const std::string FILE_WORKSHOPS   = "data/workshops.txt";
+static const std::string FILE_STAFF       = "data/staff.txt";
 
 // ─────────────────────────────
 // File Manager (DATA LAYER)
